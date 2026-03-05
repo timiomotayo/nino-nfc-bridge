@@ -46,7 +46,7 @@
       ]
     },
     "msi": {
-      "icon": "build/icon.ico"
+      "artifactName": "${productName} ${version}.${ext}"
     },
     "nsis": {
       "installerIcon": "build/icon.ico",
