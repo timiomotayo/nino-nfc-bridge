@@ -70,38 +70,6 @@ jobs:
           path: release-assets
           merge-multiple: true
 
-      - name: Ensure installation guide
-        run: node scripts/copy-installation.js
-
-      - name: Create bundle zips
-        shell: bash
-        run: |
-          mkdir -p release-assets/bundles
-          if [ -f "release-assets/INSTALLATION.txt" ]; then
-            install_guide="release-assets/INSTALLATION.txt"
-          elif [ -f "release/INSTALLATION.txt" ]; then
-            install_guide="release/INSTALLATION.txt"
-          else
-            echo "Missing INSTALLATION.txt in release assets and repo" >&2
-            exit 1
-          fi
-          exe=$(ls release-assets/*Setup*.exe 2>/dev/null | head -n 1 || true)
-          if [ -n "$exe" ]; then
-            zip -j "release-assets/bundles/Rhinopass NFC Bridge Windows EXE.zip" "$exe" "$install_guide"
-          fi
-          msi=$(ls release-assets/*.msi 2>/dev/null | head -n 1 || true)
-          if [ -n "$msi" ]; then
-            zip -j "release-assets/bundles/Rhinopass NFC Bridge Windows MSI.zip" "$msi" "$install_guide"
-          fi
-          dmg=$(ls release-assets/*.dmg 2>/dev/null | head -n 1 || true)
-          if [ -n "$dmg" ]; then
-            zip -j "release-assets/bundles/Rhinopass NFC Bridge macOS DMG.zip" "$dmg" "$install_guide"
-          fi
-          maczip=$(ls release-assets/*-mac.zip 2>/dev/null | head -n 1 || true)
-          if [ -n "$maczip" ]; then
-            zip -j "release-assets/bundles/Rhinopass NFC Bridge macOS ZIP.zip" "$maczip" "$install_guide"
-          fi
-
       - name: Delete existing release (if any)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -112,5 +80,10 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
-          files: release-assets/bundles/*.zip
+          files: |
+            release-assets/*Setup*.exe
+            release-assets/*.msi
+            release-assets/*.dmg
+            release-assets/*-mac.zip
+            release-assets/INSTALLATION.txt
           fail_on_unmatched_files: true
