@@ -47,13 +47,13 @@ jobs:
         run: |
           $bundleDir = "release/bundles"
           New-Item -ItemType Directory -Force -Path $bundleDir | Out-Null
-          $installGuide = "release/INSTALLATION.txt"
+          $installGuide = "docs/INSTALLATION.txt"
           $exeInstaller = Get-ChildItem release -Filter "*Setup*.exe" | Select-Object -First 1
-          if ($exeInstaller) {
+          if ($exeInstaller -and (Test-Path $installGuide)) {
             Compress-Archive -Path $exeInstaller.FullName, $installGuide -DestinationPath "$bundleDir/Rhinopass NFC Bridge Windows EXE.zip" -Force
           }
           $msiInstaller = Get-ChildItem release -Filter "*.msi" | Select-Object -First 1
-          if ($msiInstaller) {
+          if ($msiInstaller -and (Test-Path $installGuide)) {
             Compress-Archive -Path $msiInstaller.FullName, $installGuide -DestinationPath "$bundleDir/Rhinopass NFC Bridge Windows MSI.zip" -Force
           }
 
@@ -63,13 +63,13 @@ jobs:
         run: |
           bundle_dir="release/bundles"
           mkdir -p "$bundle_dir"
-          install_guide="release/INSTALLATION.txt"
+          install_guide="docs/INSTALLATION.txt"
           dmg=$(ls release/*.dmg 2>/dev/null | head -n 1 || true)
-          if [ -n "$dmg" ]; then
+          if [ -n "$dmg" ] && [ -f "$install_guide" ]; then
             zip -j "$bundle_dir/Rhinopass NFC Bridge macOS DMG.zip" "$dmg" "$install_guide"
           fi
           maczip=$(ls release/*-mac.zip 2>/dev/null | head -n 1 || true)
-          if [ -n "$maczip" ]; then
+          if [ -n "$maczip" ] && [ -f "$install_guide" ]; then
             zip -j "$bundle_dir/Rhinopass NFC Bridge macOS ZIP.zip" "$maczip" "$install_guide"
           fi
 
