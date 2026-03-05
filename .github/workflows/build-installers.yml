@@ -61,23 +61,22 @@ jobs:
     needs: build
 
     steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
       - name: Download build artifacts
         uses: actions/download-artifact@v4
         with:
           path: release-assets
           merge-multiple: true
 
-      - name: List release assets
-        run: |
-          ls -R release-assets
-
       - name: Create bundle zips
         shell: bash
         run: |
           mkdir -p release-assets/bundles
-          install_guide="release-assets/INSTALLATION.txt"
+          install_guide="docs/INSTALLATION.txt"
           if [ ! -f "$install_guide" ]; then
-            echo "Missing INSTALLATION.txt in release assets" >&2
+            echo "Missing INSTALLATION.txt in repo" >&2
             exit 1
           fi
           exe=$(ls release-assets/*Setup*.exe 2>/dev/null | head -n 1 || true)
