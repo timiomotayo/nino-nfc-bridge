@@ -92,22 +92,22 @@ jobs:
             exit 1
           fi
 
-          exe=$(ls release-assets/*Setup*.exe 2>/dev/null | head -n 1 || true)
+          exe=$(find release-assets -type f -name "*Setup*.exe" | head -n 1 || true)
           if [ -n "$exe" ]; then
             zip -j "release-assets/publish/Rhinopass NFC Bridge Windows EXE.zip" "$exe" "$install_guide"
           fi
 
-          msi=$(ls release-assets/*.msi 2>/dev/null | head -n 1 || true)
+          msi=$(find release-assets -type f -name "*.msi" | head -n 1 || true)
           if [ -n "$msi" ]; then
             zip -j "release-assets/publish/Rhinopass NFC Bridge Windows MSI.zip" "$msi" "$install_guide"
           fi
 
-          dmg=$(ls release-assets/*.dmg 2>/dev/null | head -n 1 || true)
+          dmg=$(find release-assets -type f -name "*.dmg" | head -n 1 || true)
           if [ -n "$dmg" ]; then
             zip -j "release-assets/publish/Rhinopass NFC Bridge macOS DMG.zip" "$dmg" "$install_guide"
           fi
 
-          maczip=$(ls release-assets/*-mac.zip 2>/dev/null | head -n 1 || true)
+          maczip=$(find release-assets -type f -name "*-mac.zip" | head -n 1 || true)
           if [ -n "$maczip" ]; then
             zip -j "release-assets/publish/Rhinopass NFC Bridge macOS ZIP.zip" "$maczip" "$install_guide"
           fi
@@ -116,6 +116,8 @@ jobs:
           ls -la release-assets/publish
           if [ -z "$(ls -A release-assets/publish 2>/dev/null)" ]; then
             echo "No release assets found to publish." >&2
+            echo "Available files under release-assets:" >&2
+            find release-assets -type f -maxdepth 5 >&2
             exit 1
           fi
 
