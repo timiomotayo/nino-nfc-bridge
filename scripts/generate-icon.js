@@ -60,6 +60,16 @@ pngToIco(pngFiles)
   .then((ico) => {
     fs.writeFileSync(icoPath, ico);
     console.log(`[generate-icon] Wrote ${icoPath}`);
+    const resvg = new Resvg(wrappedSvg, {
+      fitTo: {
+        mode: "width",
+        value: 1024,
+      },
+    });
+    const png = resvg.render().asPng();
+    const pngPath = path.join(outputDir, "icon.png");
+    fs.writeFileSync(pngPath, png);
+    console.log(`[generate-icon] Wrote ${pngPath}`);
   })
   .catch((error) => {
     console.error("[generate-icon] Failed to generate ico:", error);

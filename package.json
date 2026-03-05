@@ -36,14 +36,18 @@
   "build": {
     "appId": "com.rhinopass.nfcbridge",
     "productName": "Rhinopass NFC Bridge",
-    "icon": "build/icon.ico",
+    "icon": "build/icon.png",
     "copyright": "© 2026 Rhinopass",
     "win": {
       "publisherName": "Rhinopass",
       "target": [
         "msi",
         "nsis"
-      ]
+      ],
+      "icon": "build/icon.ico"
+    },
+    "mac": {
+      "icon": "build/icon.png"
     },
     "msi": {
       "artifactName": "${productName} ${version}.${ext}"
