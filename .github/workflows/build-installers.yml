@@ -81,12 +81,16 @@ jobs:
         run: |
           mkdir -p release-assets/publish
           find release-assets -type f \( \
-            -name "*Setup*.exe" -o \
+            -name "*.exe" -o \
             -name "*.msi" -o \
             -name "*.dmg" -o \
-            -name "*-mac.zip" -o \
-            -name "INSTALLATION.txt" \
+            -name "*-mac.zip" \
           \) -exec cp {} release-assets/publish/ \;
+          if [ -f "release-assets/INSTALLATION.txt" ]; then
+            cp "release-assets/INSTALLATION.txt" release-assets/publish/
+          elif [ -f "docs/INSTALLATION.txt" ]; then
+            cp "docs/INSTALLATION.txt" release-assets/publish/
+          fi
           echo "Collected assets:"
           ls -la release-assets/publish
           if [ -z "$(ls -A release-assets/publish 2>/dev/null)" ]; then
