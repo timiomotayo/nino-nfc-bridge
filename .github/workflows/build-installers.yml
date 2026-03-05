@@ -93,6 +93,12 @@ jobs:
           fi
 
           exe=$(find release-assets -type f -name "*Setup*.exe" | head -n 1 || true)
+          if [ -z "$exe" ]; then
+            exe=$(find release-assets -type f -name "*.exe" \
+              | grep -vi "elevate.exe" \
+              | grep -vi "Squirrel" \
+              | head -n 1 || true)
+          fi
           if [ -n "$exe" ]; then
             zip -j "release-assets/publish/Rhinopass NFC Bridge Windows EXE.zip" "$exe" "$install_guide"
           fi
