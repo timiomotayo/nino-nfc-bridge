@@ -41,11 +41,51 @@ jobs:
       - name: Add installation guide
         run: node scripts/copy-installation.js
 
+      - name: Bundle installers (Windows)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $bundleDir = "release/bundles"
+          New-Item -ItemType Directory -Force -Path $bundleDir | Out-Null
+          $installGuide = "release/INSTALLATION.txt"
+          $exeInstaller = Get-ChildItem release -Filter "*Setup*.exe" | Select-Object -First 1
+          if ($exeInstaller) {
+            Compress-Archive -Path $exeInstaller.FullName, $installGuide -DestinationPath "$bundleDir/Rhinopass NFC Bridge Windows EXE.zip" -Force
+          }
+          $msiInstaller = Get-ChildItem release -Filter "*.msi" | Select-Object -First 1
+          if ($msiInstaller) {
+            Compress-Archive -Path $msiInstaller.FullName, $installGuide -DestinationPath "$bundleDir/Rhinopass NFC Bridge Windows MSI.zip" -Force
+          }
+
+      - name: Bundle installers (macOS)
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          bundle_dir="release/bundles"
+          mkdir -p "$bundle_dir"
+          install_guide="release/INSTALLATION.txt"
+          dmg=$(ls release/*.dmg 2>/dev/null | head -n 1 || true)
+          if [ -n "$dmg" ]; then
+            zip -j "$bundle_dir/Rhinopass NFC Bridge macOS DMG.zip" "$dmg" "$install_guide"
+          fi
+          maczip=$(ls release/*-mac.zip 2>/dev/null | head -n 1 || true)
+          if [ -n "$maczip" ]; then
+            zip -j "$bundle_dir/Rhinopass NFC Bridge macOS ZIP.zip" "$maczip" "$install_guide"
+          fi
+
       - name: Upload installers
         uses: actions/upload-artifact@v4
         with:
           name: nfc-bridge-${{ matrix.os }}
-          path: release/**
+          path: |
+            release/*.exe
+            release/*.msi
+            release/*.dmg
+            release/*.zip
+            release/*.blockmap
+            release/latest*.yml
+            release/INSTALLATION.txt
+            release/bundles/*.zip
 
   release:
     name: Publish GitHub Release

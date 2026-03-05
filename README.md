@@ -17,7 +17,7 @@ The app lets them:
 Use the desktop app for production devices.
 
 ## Install & Use
-See `docs/INSTALLATION.txt` included with the installer package.
+Download the bundle ZIP for your OS to get the installer and `docs/INSTALLATION.txt` together.
 
 ## WebSocket events
 Client -> Bridge:
