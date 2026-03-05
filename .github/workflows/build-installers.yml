@@ -53,6 +53,7 @@ jobs:
             release/*.blockmap
             release/latest*.yml
             release/INSTALLATION.txt
+            docs/INSTALLATION.txt
 
   release:
     name: Publish GitHub Release
