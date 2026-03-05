@@ -76,14 +76,27 @@ jobs:
         run: |
           gh release delete "${{ github.ref_name }}" -y || true
 
+      - name: Collect release assets
+        shell: bash
+        run: |
+          mkdir -p release-assets/publish
+          find release-assets -type f \( \
+            -name "*Setup*.exe" -o \
+            -name "*.msi" -o \
+            -name "*.dmg" -o \
+            -name "*-mac.zip" -o \
+            -name "INSTALLATION.txt" \
+          \) -exec cp {} release-assets/publish/ \;
+          echo "Collected assets:"
+          ls -la release-assets/publish
+          if [ -z "$(ls -A release-assets/publish 2>/dev/null)" ]; then
+            echo "No release assets found to publish." >&2
+            exit 1
+          fi
+
       - name: Create GitHub release
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
-          files: |
-            release-assets/*Setup*.exe
-            release-assets/*.msi
-            release-assets/*.dmg
-            release-assets/*-mac.zip
-            release-assets/INSTALLATION.txt
+          files: release-assets/publish/*
           fail_on_unmatched_files: true
