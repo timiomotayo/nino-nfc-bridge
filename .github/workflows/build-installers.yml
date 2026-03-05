@@ -74,9 +74,12 @@ jobs:
         shell: bash
         run: |
           mkdir -p release-assets/bundles
-          install_guide="docs/INSTALLATION.txt"
-          if [ ! -f "$install_guide" ]; then
-            echo "Missing INSTALLATION.txt in repo" >&2
+          if [ -f "release-assets/INSTALLATION.txt" ]; then
+            install_guide="release-assets/INSTALLATION.txt"
+          elif [ -f "docs/INSTALLATION.txt" ]; then
+            install_guide="docs/INSTALLATION.txt"
+          else
+            echo "Missing INSTALLATION.txt in release assets and repo" >&2
             exit 1
           fi
           exe=$(ls release-assets/*Setup*.exe 2>/dev/null | head -n 1 || true)
