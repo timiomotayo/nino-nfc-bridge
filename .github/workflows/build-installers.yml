@@ -80,17 +80,37 @@ jobs:
         shell: bash
         run: |
           mkdir -p release-assets/publish
-          find release-assets -type f \( \
-            -name "*.exe" -o \
-            -name "*.msi" -o \
-            -name "*.dmg" -o \
-            -name "*-mac.zip" \
-          \) -exec cp {} release-assets/publish/ \;
+
+          install_guide=""
           if [ -f "release-assets/INSTALLATION.txt" ]; then
-            cp "release-assets/INSTALLATION.txt" release-assets/publish/
+            install_guide="release-assets/INSTALLATION.txt"
           elif [ -f "docs/INSTALLATION.txt" ]; then
-            cp "docs/INSTALLATION.txt" release-assets/publish/
+            install_guide="docs/INSTALLATION.txt"
+          else
+            echo "Missing INSTALLATION.txt" >&2
+            exit 1
           fi
+
+          exe=$(ls release-assets/*Setup*.exe 2>/dev/null | head -n 1 || true)
+          if [ -n "$exe" ]; then
+            zip -j "release-assets/publish/Rhinopass NFC Bridge Windows EXE.zip" "$exe" "$install_guide"
+          fi
+
+          msi=$(ls release-assets/*.msi 2>/dev/null | head -n 1 || true)
+          if [ -n "$msi" ]; then
+            zip -j "release-assets/publish/Rhinopass NFC Bridge Windows MSI.zip" "$msi" "$install_guide"
+          fi
+
+          dmg=$(ls release-assets/*.dmg 2>/dev/null | head -n 1 || true)
+          if [ -n "$dmg" ]; then
+            zip -j "release-assets/publish/Rhinopass NFC Bridge macOS DMG.zip" "$dmg" "$install_guide"
+          fi
+
+          maczip=$(ls release-assets/*-mac.zip 2>/dev/null | head -n 1 || true)
+          if [ -n "$maczip" ]; then
+            zip -j "release-assets/publish/Rhinopass NFC Bridge macOS ZIP.zip" "$maczip" "$install_guide"
+          fi
+
           echo "Collected assets:"
           ls -la release-assets/publish
           if [ -z "$(ls -A release-assets/publish 2>/dev/null)" ]; then

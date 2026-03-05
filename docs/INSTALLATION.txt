@@ -1,0 +1,40 @@
+Rhinopass NFC Bridge - Installation Guide
+=========================================
+
+This app connects your NFC reader to the Rhinopass dashboard.
+Download the ZIP for your OS from the Release assets.
+Each ZIP includes the installer and this guide.
+
+Windows
+-------
+1) Download the Windows ZIP from the Release assets and extract it.
+2) Run the installer:
+   - "Rhinopass NFC Bridge Setup.exe" (standard install), or
+   - "Rhinopass NFC Bridge.msi" (enterprise/IT install).
+3) Plug in the OMNIKEY reader.
+4) Launch the app: "Rhinopass NFC Bridge".
+5) Paste the Device Token (provided by your admin) and click "Save settings".
+6) Optional: enable "Start on system login".
+7) Leave the app running.
+   - If you close the window, it stays active in the system tray.
+   - The app may start minimized when launched on login.
+
+Mac
+---
+1) Download the macOS ZIP from the Release assets and extract it.
+2) Open the DMG and drag the app into Applications.
+3) Plug in the OMNIKEY reader.
+4) Launch the app.
+5) Paste the Device Token and click "Save settings".
+6) Optional: enable "Start on system login".
+7) Leave the app running.
+   - If you close the window, it stays active in the menu bar / dock.
+   - The app may start minimized when launched on login.
+
+Notes
+-----
+- The app shows "Reader online" when it detects the NFC reader.
+- If you see "Reader offline", unplug and replug the reader.
+- The Device Token must match the one configured for your site.
+
+Need help? Contact Timi Omotayo (Developer) - timiomotayojr@gmail.com
